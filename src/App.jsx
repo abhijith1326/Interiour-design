@@ -5,6 +5,7 @@ import About from './components/About';
 import Services from './components/Services';
 import WhyUs from './components/WhyUs';
 import Projects from './components/Projects';
+import ProjectGallery from './components/ProjectGallery';
 import DesignStyles from './components/DesignStyles';
 import StatsSection from './components/StatsSection';
 import Process from './components/Process';
@@ -60,6 +61,10 @@ export default function App() {
         <Projects 
           onOpenLightbox={handleOpenLightbox}
           onViewAllProjects={() => handleOpenQuote("Discuss Your Project Vision")}
+        />
+
+        <ProjectGallery 
+          onOpenLightbox={handleOpenLightbox}
         />
         
         <DesignStyles onOpenQuote={handleOpenQuote} />

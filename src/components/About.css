@@ -329,10 +329,10 @@
 /* Circular Seal Badge Top Right */
 .circular-seal-badge {
   position: absolute;
-  top: -20px;
-  right: 16px;
-  width: 115px;
-  height: 115px;
+  top: -24px;
+  right: 12px;
+  width: 138px;
+  height: 138px;
   border-radius: 50%;
   background: #ffffff;
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
@@ -489,8 +489,8 @@
   }
 
   .circular-seal-badge {
-    width: 80px;
-    height: 80px;
+    width: 98px;
+    height: 98px;
   }
 }
 

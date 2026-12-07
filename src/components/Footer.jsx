@@ -46,6 +46,7 @@ export default function Footer({ onOpenQuote }) {
               <li><a href="#about">About Us</a></li>
               <li><a href="#services">Services</a></li>
               <li><a href="#projects">Projects</a></li>
+              <li><a href="#gallery">Project Gallery</a></li>
               <li><a href="#process">Process</a></li>
               <li><a href="#contact" onClick={() => onOpenQuote && onOpenQuote("Let's Talk About Your Space")}>Contact</a></li>
             </ul>
@@ -111,6 +112,25 @@ export default function Footer({ onOpenQuote }) {
         {/* Footer Bottom Bar */}
         <div className="footer-bottom-bar">
           <span className="copyright-text">© 2026 Space Design. All Rights Reserved. Spaces That Inspire.</span>
+
+          <div className="designed-by-credit">
+            <span className="designed-by-text">Website designed by</span>
+            <a
+              href="https://www.agileinfoz.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="designed-by-link"
+              aria-label="Website designed by AgileInfoz"
+            >
+              <img
+                src="/images/agileinfoz-logo.png"
+                alt="AgileInfoz Logo"
+                className="designed-by-logo"
+              />
+              <span className="designed-by-url">agileinfoz.com</span>
+            </a>
+          </div>
+
           <div className="bottom-links">
             <a href="#privacy">Privacy Policy</a>
             <span className="divider">|</span>

@@ -30,7 +30,7 @@ export default function Projects({ onOpenLightbox, onViewAllProjects }) {
     },
     {
       id: 4,
-      name: 'Boutique Reception Hub',
+      name: 'Salon Reception Hub',
       type: 'Commercial Reception',
       style: 'Warm Elegant',
       category: 'COMMERCIAL',

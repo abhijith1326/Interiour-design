@@ -134,15 +134,15 @@ export default function About({ onOpenAboutModal }) {
             {/* Top-Right Circular Badge */}
             <div className="circular-seal-badge">
               <svg viewBox="0 0 100 100" className="circular-svg-text">
-                <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none" />
-                <text font-size="8.8" letterSpacing="2.2">
+                <path id="circlePath" d="M 50, 50 m -38, 0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" fill="none" />
+                <text fontSize="7.4" letterSpacing="1.8">
                   <textPath href="#circlePath">
-                    INTERIORS FOR A BRIGHTER TOMORROW •
+                    INTERIORS FOR A BRIGHTER TOMORROW  •
                   </textPath>
                 </text>
               </svg>
               <div className="seal-center-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ab8339" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ab8339" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
                   <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
                 </svg>

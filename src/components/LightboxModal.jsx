@@ -46,7 +46,7 @@ export default function LightboxModal({ activeItem, items = [], onClose, onNavig
           <div className="lightbox-gallery-side">
             <div className="lightbox-main-img-wrap">
               <img 
-                src={activeItem.img} 
+                src={activeItem.img || activeItem.src} 
                 alt={activeItem.name || activeItem.title} 
                 className="lightbox-main-img" 
               />
@@ -72,7 +72,7 @@ export default function LightboxModal({ activeItem, items = [], onClose, onNavig
                   className={`thumb-item ${activeItem.id === item.id ? 'active' : ''}`}
                   onClick={() => onNavigate(item)}
                 >
-                  <img src={item.img} alt={item.name || item.title} />
+                  <img src={item.img || item.src} alt={item.name || item.title} />
                 </div>
               ))}
             </div>
@@ -86,7 +86,7 @@ export default function LightboxModal({ activeItem, items = [], onClose, onNavig
             </div>
 
             <h2 className="project-detail-title">
-              {activeItem.name || activeItem.title || 'Contemporary 3BHK Residence'}
+              {activeItem.name || activeItem.title || 'Contemporary Residence'}
             </h2>
 
             {/* Meta Attributes Table Grid */}
@@ -103,7 +103,7 @@ export default function LightboxModal({ activeItem, items = [], onClose, onNavig
                 <span className="meta-label">Project Type</span>
                 <span className="meta-val">
                   <Layers size={13} className="inline-gold-icon" />
-                  {activeItem.type || 'Residential Interior'}
+                  {activeItem.type || activeItem.typeTag || activeItem.category || 'Residential Interior'}
                 </span>
               </div>
 
@@ -111,7 +111,7 @@ export default function LightboxModal({ activeItem, items = [], onClose, onNavig
                 <span className="meta-label">Design Style</span>
                 <span className="meta-val">
                   <Sparkles size={13} className="inline-gold-icon" />
-                  {activeItem.style || 'Contemporary Minimal'}
+                  {activeItem.style || activeItem.badge || 'Contemporary Minimal'}
                 </span>
               </div>
             </div>
@@ -120,7 +120,7 @@ export default function LightboxModal({ activeItem, items = [], onClose, onNavig
             <div className="project-overview-block">
               <h4 className="overview-heading">Project Overview</h4>
               <p className="overview-text">
-                {activeItem.overview || 'This residence was designed around clean lines, warm finishes and efficient storage. The objective was to create a sophisticated yet comfortable home that works effortlessly for everyday living.'}
+                {activeItem.overview || activeItem.description || 'This residence was designed around clean lines, warm finishes and efficient storage. The objective was to create a sophisticated yet comfortable home that works effortlessly for everyday living.'}
               </p>
             </div>
 
