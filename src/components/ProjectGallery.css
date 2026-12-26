@@ -188,7 +188,7 @@
   scroll-behavior: auto;
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE 10+ */
-  padding: 10px 0;
+  padding: 14px 0;
 }
 
 .marquee-row::-webkit-scrollbar {
@@ -205,6 +205,17 @@
   background: #181d29;
   border: 1px solid rgba(255, 255, 255, 0.08);
   transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gallery-card:active {
+  transform: scale(0.98);
+}
+
+.gallery-card:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
 }
 
 .marquee-card {

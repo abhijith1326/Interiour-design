@@ -14,6 +14,7 @@ export default function ProjectGallery({ onOpenLightbox }) {
   const reel1Ref = useRef(null);
   const reel2Ref = useRef(null);
   const animFrameId = useRef(null);
+  const isPausedRef = useRef(false);
 
   // Filter items based on active category
   const filteredItems = selectedCategory === 'All'
@@ -28,7 +29,7 @@ export default function ProjectGallery({ onOpenLightbox }) {
   // Auto-scroll loop effect for continuous smooth movement (runs only when 'All' category is active)
   useEffect(() => {
     const step = () => {
-      if (selectedCategory === 'All') {
+      if (selectedCategory === 'All' && !isPausedRef.current) {
         // Row 1 moves right-to-left
         if (reel1Ref.current) {
           reel1Ref.current.scrollLeft += 1.2;
@@ -108,7 +109,13 @@ export default function ProjectGallery({ onOpenLightbox }) {
 
         {/* Display Content: Moving Marquee Reels for 'All', or Static Grid View for specific categories */}
         {selectedCategory === 'All' ? (
-          <div className="gallery-marquee-container">
+          <div
+            className="gallery-marquee-container"
+            onMouseEnter={() => { isPausedRef.current = true; }}
+            onMouseLeave={() => { isPausedRef.current = false; }}
+            onTouchStart={() => { isPausedRef.current = true; }}
+            onTouchEnd={() => { isPausedRef.current = false; }}
+          >
             {/* Row 1 - Moving Right to Left */}
             <div className="marquee-row-wrapper">
               <div className="marquee-row" ref={reel1Ref}>
@@ -184,10 +191,21 @@ export default function ProjectGallery({ onOpenLightbox }) {
 
 // Single Gallery Card Component
 function GalleryCard({ item, onOpenLightbox, isGrid = false }) {
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onOpenLightbox();
+    }
+  };
+
   return (
     <div 
       className={`gallery-card ${isGrid ? 'grid-card' : 'marquee-card'}`}
       onClick={onOpenLightbox}
+      onKeyDown={handleKeyDown}
+      role="button"
+      tabIndex={0}
+      aria-label={`View ${item.title}`}
     >
       <div className="gallery-card-image-wrap">
         <img 
